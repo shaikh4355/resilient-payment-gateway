@@ -13,6 +13,10 @@ public class PaymentTransaction {
 
     private long id;
     private String transactionId;
+
+    @Column(unique = true)
+    private String idempotencyKey;
+
     private long receiverId;
     private long senderId;
     private BigDecimal amount;
@@ -23,8 +27,9 @@ public class PaymentTransaction {
     private LocalDateTime timestamp;
 
     protected PaymentTransaction(){}; // Hibernate needs this
-    public PaymentTransaction(String transactionId, long receiverId, long senderId, BigDecimal amount, Status status, LocalDateTime timestamp){
+    public PaymentTransaction(String transactionId, String idempotencyKey,long receiverId, long senderId, BigDecimal amount, Status status, LocalDateTime timestamp){
         this.transactionId = transactionId;
+        this.idempotencyKey = idempotencyKey;
         this.receiverId = receiverId;
         this.senderId = senderId;
         this.amount = amount;
@@ -57,5 +62,9 @@ public class PaymentTransaction {
 
     public LocalDateTime getTimestamp(){
         return timestamp;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
     }
 }
