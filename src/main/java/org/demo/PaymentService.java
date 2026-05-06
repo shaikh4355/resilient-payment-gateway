@@ -19,7 +19,7 @@ public class PaymentService {
     }
 
     public Account findPersonById(long personId){
-        return accountRepository.findById(personId)
+        return accountRepository.findByIdForUpdate(personId)
                 .orElseThrow(()-> new AccountNotFoundException("Sorry we could not find a user with id "+ personId));
     }
     @Transactional
